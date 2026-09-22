@@ -20,6 +20,13 @@ The `.onnx` and `.json` go together — for the Home Assistant Piper
 add-on that's `/share/piper/`, then restart it. The wavs don't go there;
 see below.
 
+The `.json` ships `noise_scale: 0` and `noise_w: 0.4`, not Piper's 0.667
+and 0.8. She's cloned from a voice with plenty of variation in it
+already, and the default noise piles more on top — at 0 she says the
+same line the same way twice. `noise_w` keeps a little jitter in the
+timing so she isn't metronomic. Change them and restart the add-on if
+you'd rather.
+
 ```bash
 echo "Your kettle has boiled." | piper --model en_GB-viki-medium.onnx --output_file test.wav
 ```
