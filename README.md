@@ -34,13 +34,15 @@ echo "Your kettle has boiled." | piper --model en_GB-viki-medium.onnx --output_f
 ## Sounds
 
 The wavs beside each voice are the noises she makes that aren't words —
-currently `mhmm.wav`, to show she's listening. They're cloned from the
-voice, so each voice needs its own.
+`mhmm.wav` to show she's listening, and `sigh.wav` when she was woken
+and heard nothing. They're cloned from the voice, so each voice needs
+its own. The sigh is Chatterbox Turbo's `[sigh]` tag, cloned from a line
+of Piper VIKI and trimmed.
 
 Play them as media, not TTS: in Home Assistant `media_player.play_media`,
 not `tts.speak`. espeak reads "mhmm" as "em aitch em em".
 
-`mhmm.wav` is 24kHz; `mhmm-22050.wav` matches the voice model for
+Each is 24kHz, with a `-22050` twin that matches the voice model for
 players that dislike switching rates.
 
 ## Wakeword
@@ -81,9 +83,9 @@ configurations were AI-assisted with human review.
 credit us and share changes under the same licence.
 
 We can offer that because nothing upstream stops us: the Piper base
-checkpoint is LJSpeech (public domain), Piper and TextyMcSpeechy are
-MIT, Qwen3-TTS is Apache-2.0, and the voice was invented rather than
-recorded — there's no voice donor in it.
+checkpoint is LJSpeech (public domain), Piper, TextyMcSpeechy and
+Chatterbox are MIT, Qwen3-TTS is Apache-2.0, and the voice was invented
+rather than recorded — there's no voice donor in it.
 
 The wakeword is the exception: it's trained on our own recordings, which
 are ours to license. The recordings themselves aren't published — a
