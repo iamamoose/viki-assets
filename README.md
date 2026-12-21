@@ -34,10 +34,12 @@ echo "Your kettle has boiled." | piper --model en_GB-viki-medium.onnx --output_f
 ## Sounds
 
 The wavs beside each voice are the noises she makes that aren't words —
-`mhmm.wav` to show she's listening, and `sigh.wav` when she was woken
-and heard nothing. They're cloned from the voice, so each voice needs
-its own. The sigh is Chatterbox Turbo's `[sigh]` tag, cloned from a line
-of Piper VIKI and trimmed.
+`mhmm.wav` to show she's listening, `sigh.wav` when she was woken and
+heard nothing, and `acknowledge.wav`, a put-upon "fine", for when Home
+Assistant would chime instead of answering. They're cloned from the
+voice, so each voice needs its own. The sigh and "fine" are Chatterbox
+Turbo's `[sigh]` and `[sarcastic]` tags, cloned from a line of Piper
+VIKI and trimmed.
 
 Play them as media, not TTS: in Home Assistant `media_player.play_media`,
 not `tts.speak`. espeak reads "mhmm" as "em aitch em em".
